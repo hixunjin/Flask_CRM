@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>创建邮件推广任务</title>
+    <link rel="stylesheet" href="https://cdn.staticfile.org/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body class="container" style="margin-top:40px;">
+
+    <h3>📨 创建邮件推广任务</h3>
+    <hr>
+
+    <form action="{{ url_for('email.create_task') }}" method="post" class="form">
+        <div class="form-group">
+            <label>任务名称（可选）</label>
+            <input type="text" name="name" class="form-control" placeholder="例如：10月客户推广">
+        </div>
+
+        <div class="form-group">
+            <label>邮件主题（支持{name}变量）</label>
+            <input type="text" name="subject" class="form-control" placeholder="例如：{name}，本月限时优惠等你领取！" required>
+        </div>
+
+        <div class="form-group">
+            <label>邮件内容（支持{name}变量）</label>
+            <textarea name="content" class="form-control" rows="6" placeholder="例如：亲爱的{name}，您好！我们诚邀您参加..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>标签筛选（可选）</label>
+            <select name="tag_filter" class="form-control">
+                <option value="">-- 不筛选标签 --</option>
+                {% for tag in tags %}
+                    <option value="{{ tag.name }}">{{ tag.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">创建任务</button>
+        <a href="{{ url_for('email.list_tasks') }}" class="btn btn-default">返回任务列表</a>
+    </form>
+
+</body>
+</html>

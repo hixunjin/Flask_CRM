@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>用户注册</title>
+    <style>
+        /* 页面整体样式 */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* 注册容器 */
+        .register-container {
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 360px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* 标题 */
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1976d2;
+        }
+
+        /* 表单元素 */
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 6px rgba(25,118,210,0.3);
+            outline: none;
+        }
+
+        /* 注册按钮 */
+        button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(90deg, #42a5f5, #1e88e5);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #1e88e5, #1565c0);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(21,101,192,0.3);
+        }
+
+        /* 链接 */
+        p a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+
+        p a:hover {
+            text-decoration: underline;
+        }
+
+        /* 提示消息 */
+        .flash-message {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .flash-message.error {
+            color: red;
+        }
+
+        .flash-message.success {
+            color: green;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>注册页面</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, msg in messages %}
+                <p class="flash-message {{ category }}">
+                    {{ msg }}
+                </p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="post" onsubmit="return validatePassword();">
+            <label>用户名：</label>
+            <input type="text" name="username" required>
+
+            <label>邮箱：</label>
+            <input type="email" name="email" required>
+
+            <label>密码：</label>
+            <input type="password" id="password" name="password" required>
+
+            <label>确认密码：</label>
+            <input type="password" id="confirm_pwd" name="confirm_pwd" required>
+            <p id="pwd-msg" style="font-size:13px; color:red; display:none;">两次密码不一致</p>
+
+            <button type="submit">注册</button>
+        </form>
+
+        <p style="text-align:center; margin-top:15px;">
+            已有账号？<a href="{{ url_for('user.login') }}">登录</a>
+        </p>
+    </div>
+
+    <script>
+        const password = document.getElementById("password");
+        const confirmPwd = document.getElementById("confirm_pwd");
+        const msg = document.getElementById("pwd-msg");
+
+        function validatePassword() {
+            if (password.value !== confirmPwd.value) {
+                msg.style.display = "block";
+                confirmPwd.focus();
+                return false;
+            }
+            msg.style.display = "none";
+            return true;
+        }
+
+        // 实时检测输入
+        confirmPwd.addEventListener("input", () => {
+            if (password.value === confirmPwd.value) {
+                msg.style.display = "none";
+            } else {
+                msg.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

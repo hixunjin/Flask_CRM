@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <title>管理员创建用户</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f1f8e9, #e3f2fd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 380px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: all 0.3s;
+            margin-top: 5px;
+            margin-bottom: 18px;
+        }
+
+        input:focus {
+            border-color: #42a5f5;
+            box-shadow: 0 0 6px rgba(66,165,245,0.3);
+            outline: none;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .checkbox-label input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(90deg, #42a5f5, #1e88e5);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #1e88e5, #1565c0);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(21,101,192,0.3);
+        }
+
+        .msg {
+            color: red;
+            font-size: 13px;
+            display: none;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>创建用户（管理员）</h2>
+
+        <form method="post" onsubmit="return validateForm();">
+            <label>用户名：
+                <input name="username" id="username" type="text" required>
+            </label>
+            <p id="username-msg" class="msg">请输入用户名</p>
+
+            <label>邮箱：
+                <input name="email" id="email" type="email" required>
+            </label>
+            <p id="email-msg" class="msg">请输入有效邮箱</p>
+
+            <label>密码：
+                <input name="password" id="password" type="password" required>
+            </label>
+            <p id="password-msg" class="msg">请输入密码</p>
+
+            <label class="checkbox-label">
+                <input name="is_admin" type="checkbox" value="1">
+                是否管理员
+            </label>
+
+            <button type="submit">创建</button>
+            <center><a href="{{ url_for('user.user_index') }}" class="back-link">返回首页</a></center>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            let valid = true;
+            const username = document.getElementById('username');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+
+            // 清除旧提示
+            document.querySelectorAll('.msg').forEach(el => el.style.display = 'none');
+
+            // 用户名
+            if (!username.value.trim()) {
+                document.getElementById('username-msg').style.display = 'block';
+                valid = false;
+            }
+
+            // 邮箱
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailPattern.test(email.value)) {
+                document.getElementById('email-msg').style.display = 'block';
+                valid = false;
+            }
+
+            // 密码
+            if (password.value.length < 4) {
+                document.getElementById('password-msg').textContent = "密码长度至少4位";
+                document.getElementById('password-msg').style.display = 'block';
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+</body>
+</html>

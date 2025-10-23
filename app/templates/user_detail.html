@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>用户详情</title>
+</head>
+<body>
+    <h2>用户详情</h2>
+    <p>用户名：{{ user.username }}</p>
+    <p>邮箱：{{ user.email }}</p>
+    <p>创建时间：{{ user.create_time.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+
+    <a href="{{ url_for('user.user_list') }}">返回用户列表</a>
+</body>
+</html>
